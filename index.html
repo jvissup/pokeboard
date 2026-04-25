@@ -231,7 +231,7 @@
       gap: 10px;
       padding: 12px;
       border-radius: 16px;
-      border: 1px solid var(--line);
+      border:  1px solid var(--line);
       background: rgba(255,255,255,0.03);
     }
 
@@ -303,9 +303,9 @@
 
     .board {
       display: grid;
-      grid-template-columns: repeat(20, minmax(58px, 1fr));
+      grid-template-columns: repeat(10, minmax(58px, 1fr));
       gap: 8px;
-      min-width: 1320px;
+      min-width: 760px;
     }
 
     .spot {
@@ -506,11 +506,11 @@
   <div class="wrap">
     <section class="hero">
       <div class="card hero-left">
-        <div class="eyebrow">200 Spot Prize Board</div>
+        <div class="eyebrow">100 Spot Prize Board</div>
         <h1>Pick a Number. Reveal a Prize.</h1>
         <p class="sub">
-          This board is preloaded with the English-heavy 200-card mix: 1 Booster Box, 2 Poster prizes,
-          69 English 2-pack hits, 64 Japanese 3-pack hits, and 64 Chinese 3-pack hits.
+          This board is preloaded with a 100-card mix: 1 Booster Box, 1 Poster prize,
+          33 English 2-pack hits, 32 Japanese 3-pack hits, and 33 Chinese 3-pack hits.
           Click any number to reveal what was assigned to that spot.
         </p>
         <div class="meta-grid">
@@ -520,7 +520,7 @@
           </div>
           <div class="meta">
             <div class="label">Total spots</div>
-            <div class="value">200</div>
+            <div class="value">100</div>
           </div>
         </div>
       </div>
@@ -533,11 +533,10 @@
         </div>
         <div class="tiny-note">
           The board state saves in your browser, so a refresh will not wipe the game. Hit <strong>Shuffle New Board</strong>
-          when you want a fresh 200-card run.
+          when you want a fresh 100-card run.
         </div>
         <div class="tiny-note">
-          Tip: this version is tuned to the English-heavier mix we just discussed. If you want, you can later edit the
-          prize counts in the JavaScript section near the bottom of the file.
+          Tip: if you want, you can later edit the prize counts in the JavaScript section near the bottom of the file.
         </div>
       </div>
     </section>
@@ -548,7 +547,7 @@
         <div class="status-bar">
           <div class="status">
             <div class="small">Claimed</div>
-            <div class="big" id="claimedCount">0 / 200</div>
+            <div class="big" id="claimedCount">0 / 100</div>
           </div>
           <div class="status">
             <div class="small">Potential revenue</div>
@@ -567,7 +566,7 @@
         <div class="board-head">
           <div>
             <h2 style="margin:0 0 6px;">The Board</h2>
-            <p>Click any unrevealed number to show the prize locked to that card. Desktop view is laid out 20 across by 10 down.</p>
+            <p>Click any unrevealed number to show the prize locked to that card. Desktop view is laid out 10 across by 10 down.</p>
           </div>
           <div class="tiny-note">Numbers are randomized on each fresh board.</div>
         </div>
@@ -595,9 +594,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'pokemon-board-200-english-heavy-v1';
+    const STORAGE_KEY = 'pokemon-board-100-v1';
     const PRICE_PER_PLAY = 20;
-    const TOTAL_SPOTS = 200;
+    const TOTAL_SPOTS = 100;
 
     const prizeTypes = [
       {
@@ -617,7 +616,7 @@
         name: 'Poster Prize',
         short: 'Poster',
         remainingLabel: 'Poster Prize',
-        count: 2,
+        count: 1,
         cost: 35,
         value: 70,
         tier: 'mid',
@@ -629,7 +628,7 @@
         name: 'English Pack x2',
         short: 'ENG x2',
         remainingLabel: 'English Pack x2',
-        count: 69,
+        count: 33,
         cost: 15,
         value: 25,
         tier: 'mid',
@@ -641,7 +640,7 @@
         name: 'Japanese Pack x3',
         short: 'JPN x3',
         remainingLabel: 'Japanese Pack x3',
-        count: 64,
+        count: 32,
         cost: 9,
         value: 20,
         tier: 'base',
@@ -653,7 +652,7 @@
         name: 'Chinese Pack x3',
         short: 'CHN x3',
         remainingLabel: 'Chinese Pack x3',
-        count: 64,
+        count: 33,
         cost: 9,
         value: 20,
         tier: 'base',
@@ -695,10 +694,6 @@
 
     function money(n) {
       return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
-    }
-
-    function pct(n) {
-      return `${n.toFixed(1)}%`;
     }
 
     function shuffle(array) {
@@ -887,7 +882,7 @@
     }
 
     function resetBoard() {
-      const okay = window.confirm('Start a fresh shuffled 200-card board? This clears all current reveals.');
+      const okay = window.confirm('Start a fresh shuffled 100-card board? This clears all current reveals.');
       if (!okay) return;
       state = createFreshState();
       saveState();
